@@ -903,6 +903,142 @@
       display: none;
     }
 
+    /* ── key card reader guide ────────────────────────────────── */
+    .reader {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      color: var(--text-mid);
+      font-size: 15px;
+    }
+
+    .reader summary {
+      cursor: pointer;
+      color: var(--blue-glow);
+      font-weight: 600;
+    }
+
+    .reader dl {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .reader dt {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .reader p {
+      font-size: 14px;
+    }
+
+    /* ── compatibility ───────────────────────────────────────── */
+    .compat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .compat__item {
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--raised), var(--surface));
+    }
+
+    .compat__item h3 {
+      font-size: 18px;
+      margin: 10px 0 6px;
+    }
+
+    .compat__item p {
+      color: var(--text-mid);
+      font-size: 14px;
+    }
+
+    .compat__mode {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue-glow);
+    }
+
+    .compat__item--gps .compat__mode {
+      color: var(--amber);
+    }
+
+    .compat__phones {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      margin-top: 24px;
+      color: var(--text-mid);
+      font-size: 15px;
+    }
+
+    .compat__phones li::before {
+      content: "✓ ";
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* ── FAQ ─────────────────────────────────────────────────── */
+    .faq {
+      display: grid;
+      gap: 10px;
+      max-width: 820px;
+      margin-top: 36px;
+    }
+
+    .faq details {
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .faq summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq summary::after {
+      content: "+";
+      color: var(--blue-glow);
+      font-weight: 700;
+    }
+
+    .faq details[open] summary::after {
+      content: "−";
+    }
+
+    .faq details p {
+      margin-top: 10px;
+      max-width: 70ch;
+      color: var(--text-mid);
+      font-size: 15px;
+    }
+
+    .faq__more {
+      margin-top: 24px;
+      color: var(--text-mid);
+    }
+
     /* ── after the story ──────────────────────────────────────── */
     .band {
       position: relative;
@@ -1297,7 +1433,9 @@
       }
 
       .nav__cta {
-        display: none;
+        height: 36px;
+        padding: 0 14px;
+        font-size: 13px;
       }
 
       .rail {
@@ -1401,6 +1539,7 @@
             <li>Energy used</li>
             <li>Regen</li>
             <li>G-force</li>
+            <li>Tyre pressure</li>
           </ul>
         </div>
         <div class="m-shot">
@@ -1504,11 +1643,22 @@
           <ol class="steps" id="steps">
             <li><b>1</b><span><strong>Choose your car</strong>Tesla for full live data, or any other car for GPS
                 speed and engine sound.</span></li>
-            <li><b>2</b><span><strong>Add Veltor as a key</strong>Hold your key card on the reader when the app
+            <li><b>2</b><span><strong>Add Veltor as a key</strong>Hold your key card on the car's reader when the app
                 asks. The car approves it, not us.</span></li>
             <li><b>3</b><span><strong>You're paired</strong>Mount the phone and go. Nothing passes through a
                 server.</span></li>
           </ol>
+          <details class="reader">
+            <summary>Where's the key card reader?</summary>
+            <dl>
+              <div><dt>Model 3 and Model Y</dt><dd>On the centre console, below the cupholders.</dd></div>
+              <div><dt>Model S and Model X (2021 on)</dt><dd>On the wireless phone charger pad in the centre console.
+                  Take your phone off it first.</dd></div>
+              <div><dt>Cybertruck</dt><dd>On the key card reader in the centre console.</dd></div>
+            </dl>
+            <p>Hold the card flat for a few seconds. Your car may show nothing until after the tap. If it then asks
+              to add a key, confirm it on the touchscreen.</p>
+          </details>
         </div>
         <div class="m-shot">
           <div class="m-pair">
@@ -1633,6 +1783,96 @@
             <div class="card__price"><b>One payment</b>GPS mode only</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMPATIBILITY ===================== -->
+    <section class="band" id="compat">
+      <div class="wrap">
+        <span class="eyebrow">Compatibility</span>
+        <h2>Will it work with <span class="heat">my car?</span></h2>
+        <p class="lede">Live data needs a Tesla that can take a phone key. Any other car works in GPS mode.</p>
+        <div class="compat">
+          <div class="compat__item"><span class="compat__mode">Tesla mode</span>
+            <h3>Model 3 · Model Y</h3><p>Full live data from the car.</p></div>
+          <div class="compat__item"><span class="compat__mode">Tesla mode</span>
+            <h3>Model S · Model X</h3><p>2021 and newer. Full live data from the car.</p></div>
+          <div class="compat__item"><span class="compat__mode">Tesla mode</span>
+            <h3>Cybertruck</h3><p>Full live data from the car.</p></div>
+          <div class="compat__item compat__item--gps"><span class="compat__mode">GPS mode</span>
+            <h3>Model S · Model X before 2021</h3><p>These can't add a phone key, so Veltor runs in GPS mode.</p></div>
+          <div class="compat__item compat__item--gps"><span class="compat__mode">GPS mode</span>
+            <h3>Any other car</h3><p>GPS speed, the Veltor dashboard, engine sounds and your drive log.</p></div>
+        </div>
+        <ul class="compat__phones">
+          <li>iPhone with iOS 15 or later</li>
+          <li>Android 8.0 or later</li>
+          <li>Your Tesla key card, once, to pair</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="band" id="faq">
+      <div class="wrap">
+        <span class="eyebrow">FAQ</span>
+        <h2>Good <span class="heat">questions.</span></h2>
+        <div class="faq">
+          <details>
+            <summary>Is Veltor made by Tesla?</summary>
+            <p>No. Veltor is an independent app and isn't affiliated with, or endorsed by, Tesla, Inc.</p>
+          </details>
+          <details>
+            <summary>Do I need a Tesla login or a Veltor account?</summary>
+            <p>No. Veltor pairs with your car directly over Bluetooth, using your key card once. There's no Tesla
+              sign-in and no Veltor account.</p>
+          </details>
+          <details>
+            <summary>Is it safe for my car?</summary>
+            <p>Yes. Veltor adds itself as a read-only key: it can read the car's data, and it can't unlock, start,
+              drive or send any command to your car. You can remove its key at any time from the touchscreen under
+              Controls → Locks.</p>
+          </details>
+          <details>
+            <summary>Why does Veltor ask for my VIN?</summary>
+            <p>It's how Veltor recognises your car over Bluetooth. Your VIN stays on your phone, and it's removed
+              automatically from any log before you share one.</p>
+          </details>
+          <details>
+            <summary>What data leaves my phone?</summary>
+            <p>Almost none. Your drives and your location stay on your phone. To name where a drive started and
+              ended, those two points go to your phone's own place-name service (Apple's or Google's), never to us.
+              The free GPS mode shows a banner ad from Google AdMob; Tesla mode never shows ads.
+              <a class="textlink" href="/privacy/">Privacy policy</a></p>
+          </details>
+          <details>
+            <summary>Where do I hold the key card?</summary>
+            <p>On your car's key card reader, which is in a different place on each model.
+              <a class="textlink" href="#setup">See where it is</a></p>
+          </details>
+          <details>
+            <summary>Does it work without a Tesla?</summary>
+            <p>Yes. Choose Any other vehicle and Veltor uses your phone's GPS for speed and engine sound, with no
+              pairing needed.</p>
+          </details>
+          <details>
+            <summary>What does Pro cost?</summary>
+            <p>Veltor Pro is monthly or yearly, with a 7-day free trial on yearly for new subscribers, or one
+              payment for life. GPS Pro is one payment. The App Store and Google Play show every price in your
+              currency.</p>
+          </details>
+          <details>
+            <summary>Can I move Pro to a new phone?</summary>
+            <p>Yes. Pro restores on any phone signed in to the same store account. The new phone pairs with your
+              car once, the same way as the first.</p>
+          </details>
+          <details>
+            <summary>Is Veltor on iPhone?</summary>
+            <p>It's on its way to the App Store. Veltor is on Google Play now.</p>
+          </details>
+        </div>
+        <p class="faq__more">Something else? <a class="textlink" href="/support/">Visit support</a> or
+          <a class="textlink" href="mailto:veltorapp@gmail.com">email us</a>.</p>
       </div>
     </section>
 
