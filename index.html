@@ -61,7 +61,7 @@
 
       --text: #e9eef4;
       --text-mid: #92a6ba;
-      --text-lo: #5d6c7e;
+      --text-lo: #728296;
 
       --pad: clamp(16px, 4vw, 40px);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -873,10 +873,13 @@
       transition: opacity .4s, transform .4s var(--ease);
     }
 
+    /* hidden for the keyboard too, once it has faded out */
     .rail.is-off {
       opacity: 0;
       transform: translate(-50%, 20px);
       pointer-events: none;
+      visibility: hidden;
+      transition: opacity .4s, transform .4s var(--ease), visibility 0s .4s;
     }
 
     .rail a {
@@ -1557,7 +1560,7 @@
           <ul class="chips" id="packChips"></ul>
         </div>
         <div class="m-shot">
-          <div class="m-packs" id="mPacks"></div>
+          <div class="m-packs" id="mPacks" tabindex="0" role="group" aria-label="Dashboard designs, scroll sideways"></div>
         </div>
       </section>
 
