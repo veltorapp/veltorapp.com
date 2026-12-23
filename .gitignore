@@ -1,2 +1,7 @@
 .DS_Store
 .claude/
+
+# Working notes stay on the laptop: everything in this repository is public.
+/local-notes/
+/HANDOFF*.md
+/SCREENSHOTS.md
