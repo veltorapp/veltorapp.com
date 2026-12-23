@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Veltor</title>
+  <meta name="description" content="What Veltor keeps on your phone, what the free GPS mode's ads collect, and how to delete your data.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -19,7 +22,7 @@
       padding: 20px 40px;
       display: flex; align-items: center; gap: 12px;
     }
-    nav a { text-decoration: none; color: #888; font-size: 13px; }
+    nav a, nav [aria-current] { text-decoration: none; color: #888; font-size: 13px; }
     nav a:hover { color: #fff; }
     nav .sep { color: #444; }
     nav .logo-link {
@@ -47,7 +50,7 @@
       margin-bottom: 8px; line-height: 1.15;
     }
     .meta {
-      font-size: 13px; color: #555;
+      font-size: 13px; color: #888;
       margin-bottom: 56px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -91,42 +94,44 @@
     VELTOR
   </a>
   <span class="sep">/</span>
-  <a href="#">Privacy Policy</a>
+  <span aria-current="page">Privacy Policy</span>
 </nav>
 
 
 <div class="content">
   <div class="tag">Legal</div>
   <h1>Privacy Policy</h1>
-  <div class="meta">Last updated: 5 November 2026 &nbsp;·&nbsp; Effective immediately</div>
+  <div class="meta">Last updated: 23 December 2026 &nbsp;·&nbsp; Effective immediately</div>
 
   <div class="highlight">
-    <p><strong>Short version:</strong> Veltor has no servers and no user accounts, and we never receive your data. Your VIN, your car's telemetry, your trips and your location stay on your phone. The one piece of location that leaves it is a drive's start and end position, sent to your phone's own place-name service, never to us (section 4). The one exception is advertising: the free GPS mode (&ldquo;Any other vehicle&rdquo;) shows a banner ad from Google AdMob, and Google collects some device data to serve it (section 5). Tesla mode never shows ads, and GPS Pro or Veltor Pro removes them.</p>
+    <p><strong>Short version:</strong> Veltor has no servers and no user accounts, and we never receive your data unless you choose to send it to us. Your VIN, your car's telemetry, your trips and your location stay on your phone, and in your phone's own backup if you have one switched on (section 2). If you turn on place names, a drive's start and end position go to your phone's own place-name service, never to us (section 4). The free GPS mode (&ldquo;Any other vehicle&rdquo;) shows a banner ad from Google AdMob, and Google collects some device data to serve it (section 5). Tesla mode never shows ads, and GPS Pro or Veltor Pro removes them.</p>
   </div>
 
   <h2>1. Who we are</h2>
   <p>Veltor ("we", "us", "our") is a mobile application developed and published by Veltor App. Contact: <a href="mailto:veltorapp@gmail.com">veltorapp@gmail.com</a></p>
 
   <h2>2. What stays on your phone</h2>
-  <p>Veltor is serverless and offline-first. We operate no cloud backend and have no user accounts, so nothing below is ever sent to us, and none of it goes anywhere else except the place-name lookup in section 4. It is processed <strong>entirely on your device</strong>:</p>
+  <p>Veltor is serverless and offline-first. We operate no cloud backend and have no user accounts, so nothing below is ever sent to us, and Veltor sends none of it anywhere else except the place-name lookup in section 4, if you turn that on. It is processed <strong>entirely on your device</strong>:</p>
   <ul>
     <li>Your vehicle identification number (VIN), see section 3</li>
     <li>Live vehicle telemetry read from your car (speed, gear, motor power, battery, odometer)</li>
-    <li>Location / GPS data, used on your device to calculate speed in GPS mode and for the HUD</li>
+    <li>Location / GPS data, used on your device as described in section 4</li>
+    <li>Your phone's motion sensors, read live for the G-force readings and the engine sound</li>
     <li>Trip history and efficiency statistics</li>
     <li>App preferences and settings</li>
   </ul>
-  <p>Uninstalling the app deletes all of it. None of it is shared with our advertising partner.</p>
+  <p>None of it is shared with our advertising partner.</p>
+  <p><strong>Your phone's own backup.</strong> If your phone backs itself up (to your Google account on Android, or to iCloud or a computer on iPhone), that backup includes Veltor's data, as it does for other apps: your trips, your settings, your VIN and, if you turned on place names, where your drives started and ended. The backup is yours: we cannot see it, and you can switch it off or delete it in your phone's settings.</p>
 
   <h2>3. Your VIN, and how Veltor talks to your car</h2>
   <p>Veltor connects <strong>directly to your Tesla over Bluetooth Low Energy</strong>. It does not use the Tesla Fleet API, it does not ask for your Tesla account or password, and it never communicates with Tesla's servers or ours.</p>
-  <p>You enter your VIN once. It is used only, on-device, to recognise your car over Bluetooth and to sign the requests your car trusts, as required by Tesla's Bluetooth protocol. <strong>Your VIN is never uploaded, logged remotely, or shared, including with advertisers.</strong></p>
+  <p>You enter your VIN once. Veltor uses it only on your device: to recognise your car over Bluetooth, to sign the requests your car trusts, as Tesla's Bluetooth protocol requires, to work out your car's model and year, and to keep each car's figures apart. <strong>Veltor never uploads your VIN, logs it remotely or shares it, including with advertisers.</strong></p>
   <p>Veltor adds itself to your vehicle as a <strong>read-only key</strong>. It can read telemetry. It <em>cannot</em> unlock, start, drive, or send any command to your car. You can remove Veltor's key at any time from your car's touchscreen, under Locks.</p>
 
   <h2>4. Location data</h2>
-  <p>Veltor requests location permission to provide GPS-based speed when you are not connected to a Tesla, for the HUD, and to find where a drive started and ended. Location is processed in real time on your device and is never sent to us; the only exception that leaves your phone is the place-name lookup below. If you allow background location, this only lets speed, and therefore the engine sound, keep working while the app is in the background.</p>
+  <p>Veltor requests location permission to provide GPS-based speed, for the HUD, for the dashboards that show your height, position or path, and, if you turn on place names, to find where a drive started and ended. On Android 11 and older, the system also requires it to find your car over Bluetooth. Location is processed on your device and is never sent to us. Veltor sends it off your phone only for the place-name lookup below, if you turn that on. If you allow background location, this only lets speed, and therefore the engine sound, keep working while the app is in the background.</p>
   <p>Veltor does not give your GPS location to its advertising partner. Google may infer an approximate location (for example, the city) from your internet connection's IP address when it serves an ad; see section 5.</p>
-  <p><strong>Place names.</strong> To label where a drive started and ended, Veltor sends those two positions to the place-name service built into your phone (Apple's on iPhone, Google's on Android) and keeps the answer on your phone. We never receive the positions or the place names.</p>
+  <p><strong>Place names (off unless you turn them on).</strong> The pin button on the app's Drives page turns place names on or off. When they are on, Veltor keeps where each drive started and ended on your phone, and sends those two positions to the place-name service built into your phone (Apple's on iPhone, Google's on Android) to get their names. We never receive the positions or the place names. When you turn place names off, Veltor deletes the places it has kept.</p>
 
   <h2>5. Advertising (free GPS mode only)</h2>
   <p>In GPS mode (&ldquo;Any other vehicle&rdquo;), the free version of Veltor shows a banner ad on the dashboard, served by <strong>Google AdMob</strong> (Google LLC / Google Ireland Limited). To show and measure ads and to prevent fraud, Google's software in the app may collect:</p>
@@ -136,7 +141,7 @@
     <li>Information about how you interact with ads, and basic app and device information (for example, the app version, operating system, and crash or performance data related to ads)</li>
   </ul>
   <p>Google acts as an independent controller of this data. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</p>
-  <p><strong>Your choices.</strong> If you are in the UK, the European Economic Area or Switzerland, Veltor asks for your consent before any ad is requested, using Google's consent tool. You can change your choice at any time in <strong>Settings → Ad privacy choices</strong>. If you do not consent to personalised ads, you may still see non-personalised ads. On iOS, Veltor does not ask to track you across other companies' apps and websites. On Android, you can reset or delete your advertising ID in your phone's settings.</p>
+  <p><strong>Your choices.</strong> If you are in the UK, the European Economic Area or Switzerland, Veltor asks for your consent before any ad is requested, using Google's consent tool. You can change your choice at any time in <strong>Settings → GPS Pro &amp; Veltor Pro → Ad privacy choices</strong>. If you do not consent to personalised ads, you may still see non-personalised ads. On iOS, Veltor does not ask to track you across other companies' apps and websites. On Android, you can reset or delete your advertising ID in your phone's settings.</p>
   <p><strong>No ads in Tesla mode, or with GPS Pro or Veltor Pro.</strong> Tesla mode never requests or shows ads, and never asks for ad consent. If you buy GPS Pro or Veltor Pro, no ads are requested or shown in GPS mode either.</p>
   <p>Veltor contains no analytics SDK and no crash-reporting SDK of its own, and we never receive any of the data Google collects for ads.</p>
 
@@ -144,7 +149,8 @@
   <p>Purchases and subscriptions are handled entirely by Apple's App Store or Google Play. We never see your name, email address or payment details. The app only receives confirmation from the store of what you have bought, so it can unlock Pro features and restore them on a new device.</p>
 
   <h2>7. Diagnostics you choose to send</h2>
-  <p>Veltor keeps a short diagnostic log on your device to help troubleshoot Bluetooth pairing. It is never sent anywhere automatically. It is shared only if <em>you</em> explicitly tap "Share diagnostics", at which point you choose the destination yourself using your phone's own share sheet. <strong>Your VIN, and the Bluetooth name derived from it, are removed from the log before it can be shared.</strong></p>
+  <p>Veltor keeps a diagnostic log on your device to help find faults. It covers up to about the last few days: what the app and its connection to your car were doing, speed and battery readings with their times, your phone's model and system version, and your car's model and year. <strong>Your VIN, the Bluetooth name derived from it and your navigation destination are removed before anything is stored in the log, and your map positions are not written to it.</strong></p>
+  <p>The log is never sent anywhere automatically. It is shared only if <em>you</em> tap "Share diagnostics", or tap "Send" when Veltor offers it after a drive (an option that is off unless you turn it on). Either way, you choose the destination yourself using your phone's own share sheet.</p>
 
   <h2>8. Veltor Sound on the web</h2>
   <p>The web player at <a href="https://veltorapp.com/sound/">veltorapp.com/sound</a> runs in your browser. It uses your browser's location for speed, processed only in the browser, and it keeps your choices (sound, units, and whether you have entered an unlock code) in your browser's local storage. It contains no ads, analytics or trackers, and nothing is sent to us. The site is hosted on GitHub Pages, which may keep standard server logs such as IP addresses, and it loads fonts from Google Fonts, which receives your IP address when it does.</p>
@@ -153,10 +159,10 @@
   <p>Veltor is not directed at children under 13 (under 16 in the EEA), and ads in Veltor are not intended for them. We do not knowingly collect personal information from children.</p>
 
   <h2>10. Data retention and deletion</h2>
-  <p>Everything Veltor stores is on your device. You can delete it at any time by uninstalling the app. To also remove Veltor's read-only key from your vehicle, use your car's touchscreen: Controls → Locks. Data collected by Google for advertising is retained under Google's own policies; you can manage it through your Google account and your phone's ad settings.</p>
+  <p>Everything Veltor stores is on your device. Uninstalling the app deletes it, with two exceptions. On iPhone, the system keeps your VIN and Veltor's key for your car after an uninstall: to delete those too, use Settings → Car &amp; connection → Forget paired Tesla key before you uninstall. And a copy can remain in your phone's own backup (section 2) until you delete it there. To also remove Veltor's read-only key from your vehicle, use your car's touchscreen: Controls → Locks. Data collected by Google for advertising is retained under Google's own policies; you can manage it through your Google account and your phone's ad settings.</p>
 
   <h2>11. Your rights</h2>
-  <p>Under UK and EU data protection law you have rights of access, rectification, erasure, restriction, objection and portability, and the right to withdraw consent at any time (Settings → Ad privacy choices). We hold no personal data about you, so for app data those rights are exercised on your device. For advertising data, you can contact Google directly, or ask us and we will help. You also have the right to complain to a data protection authority; in the UK, that is the Information Commissioner's Office (<a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>). Questions: <a href="mailto:veltorapp@gmail.com">veltorapp@gmail.com</a>. We will respond within 30 days.</p>
+  <p>Under UK and EU data protection law you have rights of access, rectification, erasure, restriction, objection and portability, and the right to withdraw consent at any time (Settings → GPS Pro &amp; Veltor Pro → Ad privacy choices). Unless you have emailed us or sent us a log, we hold no personal data about you, so for app data those rights are exercised on your device. For advertising data, you can contact Google directly, or ask us and we will help. You also have the right to complain to a data protection authority; in the UK, that is the Information Commissioner's Office (<a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>). Questions: <a href="mailto:veltorapp@gmail.com">veltorapp@gmail.com</a>. We will respond within 30 days.</p>
 
   <h2>12. Changes to this policy</h2>
   <p>We may update this Privacy Policy as the app evolves. Material changes will be announced in the app, and this page will always show the date of the latest version.</p>
