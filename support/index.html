@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Support — Veltor</title>
+  <meta name="description" content="Help with Veltor: pairing with your Tesla, sending diagnostics, Veltor Pro and GPS Pro, and how to reach us.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -19,7 +22,7 @@
       padding: 20px 40px;
       display: flex; align-items: center; gap: 12px;
     }
-    nav a { text-decoration: none; color: #888; font-size: 13px; }
+    nav a, nav [aria-current] { text-decoration: none; color: #888; font-size: 13px; }
     nav a:hover { color: #fff; }
     nav .sep { color: #444; }
     nav .logo-link {
@@ -47,7 +50,7 @@
       margin-bottom: 8px; line-height: 1.15;
     }
     .meta {
-      font-size: 13px; color: #555;
+      font-size: 13px; color: #888;
       margin-bottom: 56px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -91,7 +94,7 @@
     VELTOR
   </a>
   <span class="sep">/</span>
-  <a href="#">Support</a>
+  <span aria-current="page">Support</span>
 </nav>
 
 
@@ -109,7 +112,7 @@
     <li><span>Open Veltor and choose <strong>Tesla</strong>.</span></li>
     <li><span>Enter your VIN. You'll find it in the Tesla app under Vehicle → About, or on the driver-side door jamb.</span></li>
     <li><span>Stand next to your car with your <strong>key card</strong> and tap Connect.</span></li>
-    <li>When the car's screen asks to add a key, hold the card flat on the console reader until it beeps. Veltor connects on its own.</li>
+    <li><span>When Veltor says <strong>Tap your key card</strong>, hold the card flat on your car's key card reader for a few seconds (<a href="/#setup">where is it?</a>). The car may show nothing until after the tap. If it then asks to add a key, confirm it on the touchscreen. Veltor connects on its own.</span></li>
   </ul>
   <p>Not driving a Tesla? Choose <strong>Any other vehicle</strong> instead. Veltor uses your phone's GPS for speed and engine sound, with no pairing needed.</p>
   <p>No car to hand? Veltor has a full <strong>demo drive</strong> in <strong>Settings → Car &amp; connection</strong>. It runs the engine sound, rev counter and dashboard from a slider with no vehicle at all.</p>
@@ -118,13 +121,13 @@
   <ul>
     <li>Make sure Bluetooth is on and you're standing next to the car.</li>
     <li>Check the VIN is exactly right — it's how Veltor recognises your car over Bluetooth.</li>
-    <li>Keep the key card flat on the reader until the car beeps; a brief tap often isn't enough.</li>
+    <li><span>Hold the key card flat on the reader for a few seconds; a brief tap often isn't enough. The reader isn't in the same place on every Tesla: <a href="/#setup">see where yours is</a>.</span></li>
     <li>If it still won't pair, toggle your phone's Bluetooth off and on, then try once more.</li>
     <li>Every Tesla model and firmware is a little different. If yours won't pair, please send diagnostics — that's exactly what they're for.</li>
   </ul>
 
   <h2>Sending diagnostics</h2>
-  <p>In the app go to <strong>Settings → Share diagnostics</strong> (there's also a button on the pairing error screen). This produces a short technical log of what happened during the connection.</p>
+  <p>In the app go to <strong>Settings → Share diagnostics</strong> (there's also a button on the pairing error screen). This makes a technical log of what the app and its connection to your car have been doing, up to about the last few days. Send it to <a href="mailto:veltorapp@gmail.com">veltorapp@gmail.com</a>.</p>
   <p>Your <strong>VIN is removed automatically</strong> before the log can be shared, and nothing is ever sent anywhere unless you choose to send it.</p>
 
   <h2>Is Veltor safe for my car?</h2>
@@ -134,12 +137,12 @@
   <ul>
     <li><span><strong>Veltor Pro</strong> is for Tesla drivers: every dashboard design, horsepower and peaks, the real 0–60 timer and the full efficiency and battery stats. It's monthly or yearly (the yearly plan starts with a 7-day free trial for new subscribers), or one payment for life. It includes GPS Pro.</span></li>
     <li><span><strong>GPS Pro</strong> is one payment for GPS mode (“Any other vehicle”): every GPS dashboard design, every engine sound and the HUD, with no ads. It doesn't unlock Veltor Pro.</span></li>
-    <li><span><strong>Restore a purchase</strong> on a new phone: Settings → Veltor Pro (GPS Pro in GPS mode) → Restore purchases, signed in to the same Apple or Google account you bought with.</span></li>
+    <li><span><strong>Restore a purchase</strong> on a new phone: Settings → Veltor Pro (GPS Pro &amp; Veltor Pro in GPS mode) → Restore purchases, signed in to the same Apple or Google account you bought with.</span></li>
     <li><span><strong>Cancel a subscription</strong> with the store you bought it from. In the app (Tesla mode), open Settings → Veltor Pro and tap Veltor Pro: a <strong>Manage subscription</strong> button opens the right page. iPhone: Settings → your name → Subscriptions, or <a href="https://apps.apple.com/account/subscriptions">apps.apple.com/account/subscriptions</a>; cancel at least 24 hours before it renews. Android: <a href="https://play.google.com/store/account/subscriptions">your subscriptions on Google Play</a>; cancel any time before it renews. Uninstalling the app doesn't cancel it.</span></li>
   </ul>
 
   <h2>Privacy</h2>
-  <p>Veltor has no servers and no accounts, and we never receive your data. Your VIN, your drives and your location stay on your phone. The one exception: to name where a drive started and ended, those two positions go to your phone's own place-name service (Apple's or Google's), never to us. The free GPS mode shows a banner ad from Google AdMob, which collects some device data to serve it; Tesla mode never shows ads. See the <a href="/privacy">Privacy Policy</a> for the detail.</p>
+  <p>Veltor has no servers and no accounts, and we never receive your data unless you choose to send it to us. Your VIN, your drives and your location stay on your phone, and in your phone's own backup if you have one switched on. If you turn on place names, the points where a drive started and ended go to your phone's own place-name service (Apple's or Google's), never to us. The free GPS mode shows a banner ad from Google AdMob, which collects some device data to serve it; Tesla mode never shows ads. See the <a href="/privacy/">Privacy Policy</a> for the detail.</p>
 
   <h2>Contact</h2>
   <p>Veltor App<br>
