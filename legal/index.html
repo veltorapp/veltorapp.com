@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Copyright &amp; AI Use — Veltor</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo-icon.png">
   <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
   <meta name="description" content="Veltor's content is protected by UK copyright law. Copying, scraping, reverse engineering, text and data mining and any use with AI tools are not permitted.">
@@ -22,7 +24,7 @@
       padding: 20px 40px;
       display: flex; align-items: center; gap: 12px;
     }
-    nav a { text-decoration: none; color: #888; font-size: 13px; }
+    nav a, nav [aria-current] { text-decoration: none; color: #888; font-size: 13px; }
     nav a:hover { color: #fff; }
     nav .sep { color: #444; }
     nav .logo-link {
@@ -50,7 +52,7 @@
       margin-bottom: 8px; line-height: 1.15;
     }
     .meta {
-      font-size: 13px; color: #555;
+      font-size: 13px; color: #888;
       margin-bottom: 56px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -93,7 +95,7 @@
     VELTOR
   </a>
   <span class="sep">/</span>
-  <a href="#">Copyright &amp; AI Use</a>
+  <span aria-current="page">Copyright &amp; AI Use</span>
 </nav>
 <div class="content">
   <div class="tag">Legal</div>
